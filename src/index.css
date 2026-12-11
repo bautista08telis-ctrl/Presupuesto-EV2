@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  --bg: #f6f5f2;
+  --bg-raised: #ffffff;
+  --bg-sunken: #eceae4;
+  --bg-studio: #ffffff;
+  --ink: #22242a;
+  --ink-strong: #0e1015;
+  --muted: #5a5e69;
+  --faint: #848894;
+  --line: rgba(16, 18, 24, 0.11);
+  --line-strong: rgba(16, 18, 24, 0.24);
+  --accent: #009c96;
+  --accent-bright: #1fd1c9;
+  --accent-cobalt: #2563eb;
+  --invert-bg: #12141a;
+  --invert-fg: #f8f7f4;
+  --card-shadow: 0 14px 40px -22px rgba(14, 16, 22, 0.12);
+}
+
+[data-theme='dark'] {
+  --bg: #111318;
+  --bg-raised: #181a21;
+  --bg-sunken: #0b0c10;
+  --bg-studio: #ffffff;
+  --ink: #e8e7e3;
+  --ink-strong: #ffffff;
+  --muted: rgba(242, 241, 238, 0.68);
+  --faint: rgba(242, 241, 238, 0.44);
+  --line: rgba(242, 241, 238, 0.13);
+  --line-strong: rgba(242, 241, 238, 0.28);
+  --accent: #29d3c7;
+  --accent-bright: #53efe4;
+  --accent-cobalt: #5b9dff;
+  --invert-bg: #ffffff;
+  --invert-fg: #0d0f14;
+  --card-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.58);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #060708;
+  }
+}
+
+.font-display-wide {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-variation-settings: 'wdth' 116, 'wght' 800;
+  letter-spacing: -0.028em;
+}
+
+.font-display-title {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-variation-settings: 'wdth' 108, 'wght' 700;
+  letter-spacing: -0.02em;
+}
+
+.font-editorial-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hud-label {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+
+.hairline-box {
+  border: 1px solid var(--line);
+}
+
+/* Friendly rounded range slider for X-Ray scanner */
+.xray-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.xray-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(242, 241, 238, 0.22);
+}
+
+.xray-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6.5px;
+  border-radius: 999px;
+  background: #29d3c7;
+  border: 2.5px solid #0e1015;
+  box-shadow: 0 0 0 2px rgba(41, 211, 199, 0.45);
+  transition: transform 150ms ease;
+}
+
+.xray-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.xray-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(242, 241, 238, 0.22);
+}
+
+.xray-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #29d3c7;
+  border: 2.5px solid #0e1015;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0e1015 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .no-print,
+  header,
+  aside {
+    display: none !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

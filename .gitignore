@@ -1,0 +1,6 @@
+node_modules/
+dist/
+v1-artcraft-editorial/
+design-system/
+*.log
+.DS_Store
