@@ -68,27 +68,22 @@ export const CabinGallery: React.FC = () => {
   }, [activeIndex]);
 
   return (
-    <section id="cabina" className="py-8 sm:py-11">
+    <section id="cabina" className="py-8 sm:py-10">
       <div className="mx-auto max-w-[1260px] px-4 sm:px-6">
-        <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-          <div>
-            <span className="inline-flex items-center rounded-full border border-[var(--line)] bg-[var(--bg-raised)] px-3 py-1 text-[11px] font-semibold text-[var(--accent)]">
-              Interior y Tecnología
+        <div className="mb-5">
+          <h2 className="text-[clamp(1.85rem,3.4vw,2.75rem)] leading-[1.06] text-[var(--ink-strong)]">
+            <span className="font-display-wide">Fotos del interior</span>{' '}
+            <span className="font-editorial-italic text-[1.14em] text-[var(--accent)]">
+              y pantalla de 9&quot;.
             </span>
-            <h2 className="mt-2.5 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.06] text-[var(--ink-strong)]">
-              <span className="font-display-wide">Cabina digital</span>{' '}
-              <span className="font-editorial-italic text-[1.14em] text-[var(--accent)]">
-                con pantalla de 9&quot;.
-              </span>
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-[var(--muted)]">
-            Tocá cualquier foto para ampliarla con zoom.
+          </h2>
+          <p className="mt-1.5 text-base text-[var(--muted)]">
+            Tocá cualquier foto para verla en pantalla grande.
           </p>
         </div>
 
-        {/* Compact friendly Bento Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {/* Photo-first compact gallery (lots of photo, minimal text) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {CABIN_GALLERY.map((item, idx) => {
             const isHeroTile = idx === 0;
             return (
@@ -101,8 +96,8 @@ export const CabinGallery: React.FC = () => {
                 }`}
               >
                 <div
-                  className={`relative w-full overflow-hidden bg-[#12141a] ${
-                    isHeroTile ? 'aspect-[16/9]' : 'aspect-[16/10]'
+                  className={`relative w-full overflow-hidden bg-[#111319] ${
+                    isHeroTile ? 'aspect-[16/9]' : 'aspect-[4/3]'
                   }`}
                 >
                   <img
@@ -112,29 +107,26 @@ export const CabinGallery: React.FC = () => {
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <span
-                    className="absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-sm"
+                    className="absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white shadow-sm"
                     style={{ backgroundColor: item.accentHex }}
                   >
                     {item.tag}
                   </span>
-                  <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-transform group-hover:scale-105">
-                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm">
+                    <Maximize2 className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-4">
-                  <div>
-                    <h3 className="font-display-title text-sm sm:text-base text-[var(--ink-strong)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--muted)] line-clamp-2">
-                      {item.caption}
-                    </p>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--line)]">
-                    <span className="text-[11px] text-[var(--faint)] truncate">{item.specRef}</span>
-                    <span className="text-[11px] font-semibold text-[var(--accent)] whitespace-nowrap shrink-0">
-                      Ampliar ↗
+                  <h3 className="font-display-title text-base text-[var(--ink-strong)]">
+                    {item.title}
+                  </h3>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--line)]">
+                    <span className="text-xs sm:text-sm text-[var(--muted)] truncate">
+                      {item.specRef}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-[var(--accent)] whitespace-nowrap shrink-0">
+                      Agrandar ↗
                     </span>
                   </div>
                 </div>
@@ -144,25 +136,25 @@ export const CabinGallery: React.FC = () => {
         </div>
       </div>
 
-      {/* Accessible Rounded Lightbox Modal with Zoom 1x/2x */}
+      {/* Big-button Accessible Lightbox Modal */}
       {activeItem && activeIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-title"
-          className="no-print fixed inset-0 z-[90] flex items-center justify-center bg-[#06070a]/88 p-4 sm:p-8 backdrop-blur-md"
+          className="no-print fixed inset-0 z-[90] flex items-center justify-center bg-[#06070a]/90 p-3 sm:p-6 backdrop-blur-md"
           onClick={closeModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#12141a] text-white shadow-2xl"
+            className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#111319] text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 px-5 py-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="rounded-full bg-[#29d3c7] px-2.5 py-0.5 hud-value text-[10px] font-bold text-[#060708]">
-                  {activeItem.code} / 07
+                <span className="rounded-full bg-[#29d3c7] px-3 py-1 hud-value text-xs font-bold text-[#060708]">
+                  Foto {activeItem.code} de 07
                 </span>
-                <span id="lightbox-title" className="font-display-title text-sm sm:text-base">
+                <span id="lightbox-title" className="font-display-title text-base sm:text-lg">
                   {activeItem.title}
                 </span>
               </div>
@@ -171,35 +163,36 @@ export const CabinGallery: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsZoomed((z) => !z)}
-                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/20 px-3 text-xs font-semibold text-white/90 transition-colors hover:bg-white hover:text-[#0d0f14]"
+                  className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0d0f14]"
                   aria-pressed={isZoomed}
                 >
                   {isZoomed ? (
-                    <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ZoomOut className="h-4 w-4" aria-hidden="true" />
                   ) : (
-                    <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ZoomIn className="h-4 w-4" aria-hidden="true" />
                   )}
-                  <span>{isZoomed ? '1×' : 'Zoom 2×'}</span>
+                  <span>{isZoomed ? 'Tamaño normal' : 'Acercar 2×'}</span>
                 </button>
 
                 <button
                   ref={closeBtnRef}
                   type="button"
                   onClick={closeModal}
-                  aria-label="Cerrar galería"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white hover:text-[#0d0f14]"
+                  aria-label="Cerrar foto"
+                  className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-[#0d0f14] transition-opacity hover:opacity-90"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
+                  <span>Cerrar</span>
                 </button>
               </div>
             </div>
 
-            <div className="relative flex-1 overflow-auto bg-[#08090c] flex items-center justify-center min-h-[280px] sm:min-h-[420px]">
+            <div className="relative flex-1 overflow-auto bg-[#08090c] flex items-center justify-center min-h-[300px] sm:min-h-[460px]">
               <img
                 src={activeItem.src}
                 alt={activeItem.title}
                 onClick={() => setIsZoomed((z) => !z)}
-                className={`max-h-[64vh] w-auto object-contain transition-transform duration-300 ${
+                className={`max-h-[70vh] w-auto object-contain transition-transform duration-300 ${
                   isZoomed ? 'scale-150 cursor-zoom-out' : 'scale-100 cursor-zoom-in'
                 }`}
               />
@@ -208,26 +201,24 @@ export const CabinGallery: React.FC = () => {
                 type="button"
                 onClick={() => stepModal(-1)}
                 aria-label="Foto anterior"
-                className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#12141a]/90 text-white transition-colors hover:bg-[#29d3c7] hover:text-[#060708]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-white/30 bg-[#111319]/90 text-white transition-colors hover:bg-[#29d3c7] hover:text-[#060708]"
               >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                <ChevronLeft className="h-6 w-6" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => stepModal(1)}
                 aria-label="Foto siguiente"
-                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#12141a]/90 text-white transition-colors hover:bg-[#29d3c7] hover:text-[#060708]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-white/30 bg-[#111319]/90 text-white transition-colors hover:bg-[#29d3c7] hover:text-[#060708]"
               >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                <ChevronRight className="h-6 w-6" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/12 px-5 py-3.5">
-              <p className="max-w-2xl text-xs sm:text-sm text-white/75">{activeItem.caption}</p>
-              <span className="rounded-full bg-[#29d3c7]/15 px-3 py-1 text-[11px] font-semibold text-[#29d3c7]">
-                {activeItem.specRef}
-              </span>
+            <div className="flex items-center justify-between border-t border-white/15 px-5 py-3.5 text-sm text-white/85">
+              <span>{activeItem.specRef}</span>
+              <span className="text-xs text-white/60">Usá las flechas para pasar de foto</span>
             </div>
           </div>
         </div>

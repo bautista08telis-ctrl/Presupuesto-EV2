@@ -6,39 +6,39 @@
 [data-theme='light'] {
   --bg: #f6f5f2;
   --bg-raised: #ffffff;
-  --bg-sunken: #eceae4;
+  --bg-sunken: #eae8e2;
   --bg-studio: #ffffff;
-  --ink: #22242a;
-  --ink-strong: #0e1015;
-  --muted: #5a5e69;
-  --faint: #848894;
-  --line: rgba(16, 18, 24, 0.11);
-  --line-strong: rgba(16, 18, 24, 0.24);
-  --accent: #009c96;
+  --ink: #1a1c22;
+  --ink-strong: #0b0d12;
+  --muted: #3e424d;
+  --faint: #575c68;
+  --line: rgba(16, 18, 24, 0.14);
+  --line-strong: rgba(16, 18, 24, 0.28);
+  --accent: #00827d;
   --accent-bright: #1fd1c9;
-  --accent-cobalt: #2563eb;
-  --invert-bg: #12141a;
+  --accent-cobalt: #1d4ed8;
+  --invert-bg: #111319;
   --invert-fg: #f8f7f4;
-  --card-shadow: 0 14px 40px -22px rgba(14, 16, 22, 0.12);
+  --card-shadow: 0 14px 38px -20px rgba(14, 16, 22, 0.14);
 }
 
 [data-theme='dark'] {
   --bg: #111318;
-  --bg-raised: #181a21;
+  --bg-raised: #191c24;
   --bg-sunken: #0b0c10;
   --bg-studio: #ffffff;
-  --ink: #e8e7e3;
+  --ink: #f0efe9;
   --ink-strong: #ffffff;
-  --muted: rgba(242, 241, 238, 0.68);
-  --faint: rgba(242, 241, 238, 0.44);
-  --line: rgba(242, 241, 238, 0.13);
-  --line-strong: rgba(242, 241, 238, 0.28);
+  --muted: rgba(242, 241, 238, 0.8);
+  --faint: rgba(242, 241, 238, 0.62);
+  --line: rgba(242, 241, 238, 0.16);
+  --line-strong: rgba(242, 241, 238, 0.34);
   --accent: #29d3c7;
   --accent-bright: #53efe4;
-  --accent-cobalt: #5b9dff;
+  --accent-cobalt: #6ba8ff;
   --invert-bg: #ffffff;
   --invert-fg: #0d0f14;
-  --card-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.58);
+  --card-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.6);
 }
 
 @layer base {
@@ -46,9 +46,10 @@
     background-color: var(--bg);
     color: var(--ink);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -66,14 +67,14 @@
 
 .font-display-wide {
   font-family: 'Archivo', system-ui, sans-serif;
-  font-variation-settings: 'wdth' 116, 'wght' 800;
-  letter-spacing: -0.028em;
+  font-variation-settings: 'wdth' 114, 'wght' 800;
+  letter-spacing: -0.025em;
 }
 
 .font-display-title {
   font-family: 'Archivo', system-ui, sans-serif;
-  font-variation-settings: 'wdth' 108, 'wght' 700;
-  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 106, 'wght' 700;
+  letter-spacing: -0.018em;
 }
 
 .font-editorial-italic {
@@ -85,9 +86,9 @@
 
 .hud-label {
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  line-height: 1.2;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -108,7 +109,7 @@
   border: 1px solid var(--line);
 }
 
-/* Friendly rounded range slider for X-Ray scanner */
+/* Large senior-friendly range slider for X-Ray scanner */
 .xray-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -117,44 +118,44 @@
 }
 
 .xray-slider::-webkit-slider-runnable-track {
-  height: 5px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(242, 241, 238, 0.22);
+  background: rgba(242, 241, 238, 0.28);
 }
 
 .xray-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -6.5px;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
   border-radius: 999px;
   background: #29d3c7;
-  border: 2.5px solid #0e1015;
-  box-shadow: 0 0 0 2px rgba(41, 211, 199, 0.45);
+  border: 3px solid #0e1015;
+  box-shadow: 0 0 0 3px rgba(41, 211, 199, 0.45);
   transition: transform 150ms ease;
 }
 
 .xray-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+  transform: scale(1.12);
 }
 
 .xray-slider::-moz-range-track {
-  height: 5px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(242, 241, 238, 0.22);
+  background: rgba(242, 241, 238, 0.28);
 }
 
 .xray-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   background: #29d3c7;
-  border: 2.5px solid #0e1015;
+  border: 3px solid #0e1015;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-cobalt);
+  outline: 3px solid var(--accent-cobalt);
   outline-offset: 2px;
 }
 
@@ -178,7 +179,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #0e1015 !important;
+    color: #0b0d12 !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

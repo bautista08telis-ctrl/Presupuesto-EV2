@@ -7,14 +7,12 @@ export interface OfficialSpecItem {
   value: string;
   included?: boolean;
   highlight?: boolean;
-  detailNote?: string;
 }
 
 export interface SpecCategoryMeta {
   id: SpecCategoryId;
   code: string;
   title: string;
-  subtitle: string;
 }
 
 export type XRayLayerId = 'powertrain' | 'safety' | 'rear-tech';
@@ -33,25 +31,17 @@ export interface XRayPin {
 
 export interface XRayLayerConfig {
   id: XRayLayerId;
-  code: string;
   tabLabel: string;
   headline: string;
-  summary: string;
   cutawaySrc: string;
   baseFrameSrc: string;
-  angleLabel: string;
 }
 
 export interface OfficialColorOption {
   id: 'celeste' | 'negro' | 'blanco';
-  code: string;
   name: string;
-  finishType: string;
   swatchHex: string;
-  accentHex: string;
   imageSrc: string;
-  tagline: string;
-  interiorMatch: string;
 }
 
 export interface CabinGalleryItem {
@@ -59,7 +49,6 @@ export interface CabinGalleryItem {
   code: string;
   tag: string;
   title: string;
-  caption: string;
   src: string;
   accentHex: string;
   specRef: string;
@@ -67,7 +56,6 @@ export interface CabinGalleryItem {
 
 export interface NavSectionItem {
   id: string;
-  code: string;
   label: string;
   shortLabel: string;
 }
@@ -75,212 +63,190 @@ export interface NavSectionItem {
 export const COMMERCIAL_CONFIG = {
   brandName: 'JMEV',
   modelCode: 'EV2',
-  officialSheetTitle: 'JMEV 2',
-  backerName: 'SANTA ROSA',
   priceFormatted: 'USD 13.990',
-  priceNumeric: 13990,
+  priceNote: 'Precio vigente al día de hoy, sujeto a variación sin previo aviso.',
+  legalDisclaimer:
+    'Página de carácter estrictamente informativo. No constituye contrato ni oferta vinculante.',
   vehicleWarranty: '3 años o 100.000 km',
   batteryWarranty: '8 años o 120.000 km',
   spinFrameCount: 26,
-  /** Editá el número con código de país (Uruguay: 598...) sin símbolos ni espacios */
-  whatsappNumber: '59899000000',
+  advisorName: 'Bautista',
+  whatsappDisplay: '092 448 446',
+  whatsappNumber: '59892448446',
   whatsappBaseMessage:
-    'Hola, quiero consultar por el JMEV EV2 (USD 13.990) que vi en la ficha técnica interactiva.',
+    'Hola Bautista, vi la ficha técnica del JMEV EV2 (USD 13.990) y quiero consultar.',
 };
 
 export const NAV_SECTIONS: NavSectionItem[] = [
-  { id: 'hero', code: '01', label: 'Inicio', shortLabel: 'Inicio' },
-  { id: 'explorar', code: '02', label: 'Showroom 3D', shortLabel: '3D & Rayos-X' },
-  { id: 'cabina', code: '03', label: 'Cabina 9"', shortLabel: 'Cabina 9"' },
-  { id: 'ficha', code: '04', label: 'Ficha Oficial', shortLabel: 'Ficha' },
+  { id: 'hero', label: 'Inicio', shortLabel: 'Inicio' },
+  { id: 'explorar', label: 'Fotos 360° y Rayos-X', shortLabel: '360° y Rayos-X' },
+  { id: 'cabina', label: 'Fotos del interior', shortLabel: 'Interior' },
+  { id: 'ficha', label: 'Ficha Técnica', shortLabel: 'Ficha' },
 ];
 
 export const HERO_METRICS = [
   {
-    code: 'AUTONOMÍA CLTC',
+    code: 'AUTONOMÍA (CLTC)',
     value: 200,
     suffix: ' km',
     decimals: 0,
-    sub: 'Ciclo urbano eléctrico · Batería Litio',
+    sub: 'Batería de Litio · 15,86 kWh',
   },
   {
-    code: 'POTENCIA ELÉCTRICA',
+    code: 'POTENCIA MÁXIMA',
     value: 40,
     suffix: ' hp',
     decimals: 0,
-    sub: '30 kW · Motor síncrono imanes permanentes',
+    sub: '30 kW · Síncrono de imanes permanentes',
   },
   {
     code: 'TORQUE MÁXIMO',
     value: 85,
     suffix: ' N.m',
     decimals: 0,
-    sub: 'Respuesta instantánea · Carga AC + DC CCS2',
+    sub: 'Velocidad máxima: 100 km/h',
   },
   {
-    code: 'BATERÍA LITIO',
+    code: 'CARGADOR',
     value: 15.86,
     suffix: ' kWh',
     decimals: 2,
-    sub: 'Optimización térmica · Garantía 8 años',
+    sub: 'Carga AC + DC · Conector CCS2',
   },
 ];
 
 export const SPIN_PRESETS = [
-  { label: '3/4 Frontal', frameIndex: 0, angleDeg: 0 },
-  { label: 'Perfil Izq.', frameIndex: 3, angleDeg: 42 },
-  { label: 'Trasera 3/4', frameIndex: 6, angleDeg: 83 },
-  { label: 'Trasera', frameIndex: 10, angleDeg: 138 },
-  { label: 'Perfil Der.', frameIndex: 16, angleDeg: 222 },
-  { label: 'Frente CCS2', frameIndex: 19, angleDeg: 263 },
+  { label: 'Frente', frameIndex: 0 },
+  { label: 'Costado', frameIndex: 3 },
+  { label: 'Atrás', frameIndex: 6 },
+  { label: 'Otro costado', frameIndex: 16 },
 ];
 
 export const XRAY_LAYERS: XRayLayerConfig[] = [
   {
     id: 'powertrain',
-    code: 'RX-01',
-    tabLabel: 'Tren Motriz & CCS2',
-    headline: 'Propulsión 100% eléctrica y carga AC + DC',
-    summary:
-      'Motor síncrono de imanes permanentes de 30 kW (40 hp) y 85 N.m acoplado a batería de litio de 15,86 kWh en el piso con gestión térmica y conector universal CCS2.',
+    tabLabel: 'Motor y Batería',
+    headline: 'Motor eléctrico, batería de litio y cargador CCS2',
     cutawaySrc: './studio/cutaway_powertrain.webp',
     baseFrameSrc: './studio/frame_0020.webp',
-    angleLabel: 'VISTA FRONTAL 3/4 DER · FRAME 20',
   },
   {
     id: 'safety',
-    code: 'RX-02',
-    tabLabel: 'Seguridad & Chasis',
-    headline: 'Protección integral activa y pasiva de serie',
-    summary:
-      'Doble airbag frontal, apagado automático en colisión, frenos ABS + EBD con disco delantero, anclajes ISOFIX, columna plegable y monitoreo de neumáticos.',
+    tabLabel: 'Seguridad',
+    headline: 'Airbags, frenos ABS + EBD e ISOFIX',
     cutawaySrc: './studio/cutaway_safety.webp',
     baseFrameSrc: './studio/frame_0001.webp',
-    angleLabel: 'VISTA FRONTAL 3/4 IZQ · FRAME 01',
   },
   {
     id: 'rear-tech',
-    code: 'RX-03',
-    tabLabel: 'Cabina 9" & Sensores',
-    headline: 'Asistencia urbana y conectividad intuitiva',
-    summary:
-      'Pantalla central táctil de 9 pulgadas, cámara y sensores de reversa, 2 puertos USB, 2 parlantes y dirección asistida eléctrica EPS para maniobrar en 3,5 metros.',
+    tabLabel: 'Pantalla 9" y Reversa',
+    headline: 'Pantalla central de 9 pulgadas, cámara y sensor',
     cutawaySrc: './studio/cutaway_rear.webp',
     baseFrameSrc: './studio/frame_0007.webp',
-    angleLabel: 'VISTA TRASERA 3/4 IZQ · FRAME 07',
   },
 ];
 
 export const XRAY_PINS: XRayPin[] = [
-  // Powertrain
+  // Motor y Batería (estrictamente datos de la ficha)
   {
     id: 'rx-motor',
     layer: 'powertrain',
-    code: 'PT-01',
+    code: '1',
     xPercent: 64.5,
     yPercent: 52.5,
-    title: 'Motor Síncrono de Imanes Permanentes',
+    title: 'Motor síncrono de imanes permanentes',
     specBadge: '30 kW / 40 hp · 85 N.m',
-    description:
-      'Entrega torque inmediato desde 0 rpm, con velocidad máxima de 100 km/h, funcionamiento silencioso y mantenimiento mecánico mínimo.',
+    description: 'Potencia máxima de 30 kW (40 hp), torque de 85 N.m y velocidad máxima de 100 km/h.',
     accent: 'amber',
   },
   {
     id: 'rx-ccs2',
     layer: 'powertrain',
-    code: 'PT-02',
+    code: '2',
     xPercent: 74.2,
     yPercent: 54.0,
-    title: 'Cargador Estándar CCS2 (AC + DC)',
-    specBadge: 'Carga AC + DC',
-    description:
-      'Puerto frontal con estándar europeo CCS2 compatible tanto con carga domiciliaria en corriente alterna (AC) como rápida pública en corriente continua (DC).',
+    title: 'Cargador CCS2 (Carga AC + DC)',
+    specBadge: 'AC + DC · CCS2',
+    description: 'Compatible con carga AC + DC mediante cargador estándar CCS2.',
     accent: 'cobalt',
   },
   {
     id: 'rx-battery',
     layer: 'powertrain',
-    code: 'PT-03',
+    code: '3',
     xPercent: 44.0,
     yPercent: 54.8,
-    title: 'Pack Batería de Litio con Gestión Térmica',
+    title: 'Batería de Litio con optimización térmica',
     specBadge: '15,86 kWh · 200 km CLTC',
-    description:
-      'Batería de litio montada bajo el piso para bajar el centro de gravedad. Incluye optimización de temperatura y garantía oficial de 8 años o 120.000 km.',
+    description: 'Capacidad de 15,86 kWh con optimización de temperatura. Garantía: 8 años o 120.000 km.',
     accent: 'turquoise',
   },
-  // Safety
+  // Seguridad (estrictamente datos de la ficha)
   {
     id: 'rx-airbags',
     layer: 'safety',
-    code: 'SF-01',
+    code: '1',
     xPercent: 51.0,
     yPercent: 37.0,
-    title: 'Doble Airbag Frontal + Apagado en Colisión',
-    specBadge: 'Conductor & Pasajero',
-    description:
-      'Airbag principal para conductor y acompañante, columna de dirección plegable y corte automático de alta tensión ante impacto.',
+    title: 'Airbag conductor y pasajeros',
+    specBadge: 'De serie + Columna plegable',
+    description: 'Airbag principal del conductor, airbag de pasajeros y apagado automático en colisión.',
     accent: 'amber',
   },
   {
     id: 'rx-abs',
     layer: 'safety',
-    code: 'SF-02',
+    code: '2',
     xPercent: 39.2,
     yPercent: 61.5,
-    title: 'Frenos ABS + EBD + Asistencia en Pendientes',
-    specBadge: 'Disco Del. / Tambor Tras.',
-    description:
-      'Frenos de disco delanteros y tambor trasero asistidos por ABS + EBD, HSA (Hill Start Assist), monitoreo de presión de neumáticos y alerta peatonal VSP.',
+    title: 'Frenos ABS + EBD + Asistencia en pendientes',
+    specBadge: 'Disco del. / Tambor tras.',
+    description: 'ABS + EBD, HSA, monitoreo de presión de neumáticos y alerta sonora para peatones (VSP).',
     accent: 'cobalt',
   },
   {
     id: 'rx-isofix',
     layer: 'safety',
-    code: 'SF-03',
+    code: '3',
     xPercent: 65.5,
     yPercent: 45.8,
-    title: 'Anclajes ISOFIX + Seguro para Niños',
-    specBadge: 'Protección Familiar',
-    description:
-      'Puntos de fijación rígidos ISOFIX en plazas traseras combinados con traba mecánica de seguridad para niños en puertas posteriores.',
+    title: 'Anclaje ISOFIX y seguro para niños',
+    specBadge: 'Puertas traseras',
+    description: 'Anclaje ISOFIX para sillas infantiles y seguro para niños en puerta trasera.',
     accent: 'turquoise',
   },
-  // Rear Tech
+  // Pantalla 9" y Reversa (estrictamente datos de la ficha)
   {
     id: 'rx-screen',
     layer: 'rear-tech',
-    code: 'CB-01',
+    code: '1',
     xPercent: 47.4,
     yPercent: 35.4,
-    title: 'Pantalla de Control Central de 9 Pulgadas',
-    specBadge: 'Display 9" · 2 USB · 2 Parlantes',
-    description:
-      'Centro multimedia con pantalla táctil de 9", conectividad inteligente, 2 puertos USB y proyección automática de cámara de reversa.',
+    title: 'Pantalla de control central de 9 pulgadas',
+    specBadge: '9" · 2 USB · 2 Parlantes',
+    description: 'Pantalla central de 9 pulgadas acompañada de 2 puertos USB y 2 parlantes.',
     accent: 'turquoise',
   },
   {
     id: 'rx-sensors',
     layer: 'rear-tech',
-    code: 'CB-02',
+    code: '2',
     xPercent: 77.8,
     yPercent: 51.5,
-    title: 'Cámara y Sensores de Reversa',
-    specBadge: 'Estacionamiento Asistido',
-    description:
-      'Sensores ultrasónicos traseros integrados al paragolpes junto con cámara de retroceso y luz de freno alta LED para máxima visibilidad.',
+    title: 'Cámara y sensor de reversa',
+    specBadge: 'Luz de freno alta LED',
+    description: 'Cámara y sensor de reversa incluidos de serie junto con luz de freno alta LED.',
     accent: 'cobalt',
   },
   {
     id: 'rx-dimensions',
     layer: 'rear-tech',
-    code: 'CB-03',
+    code: '3',
     xPercent: 68.5,
     yPercent: 41.2,
-    title: 'Arquitectura Compacta de 5 Puertas',
-    specBadge: '3500 mm · 890 kg',
-    description:
-      'Con 3,5 metros de largo, 2340 mm entre ejes y dirección eléctrica EPS, el EV2 aprovecha al máximo el espacio interior y estaciona en cualquier lugar.',
+    title: 'Dimensiones y dirección eléctrica (EPS)',
+    specBadge: '3500 × 1646 × 1456 mm',
+    description: 'Distancia entre ejes de 2340 mm, peso en vacío de 890 kg y dirección asistida eléctrica.',
     accent: 'amber',
   },
 ];
@@ -288,36 +254,21 @@ export const XRAY_PINS: XRayPin[] = [
 export const OFFICIAL_COLORS: OfficialColorOption[] = [
   {
     id: 'celeste',
-    code: 'CLR-01',
-    name: 'Celeste Turquesa',
-    finishType: 'Brillante Eléctrico',
+    name: 'Celeste',
     swatchHex: '#73C2D6',
-    accentHex: '#009C96',
     imageSrc: './colors/ev2-celeste.webp',
-    tagline: 'El tono insignia del JMEV EV2: fresco, luminoso y en sintonía directa con los acentos turquesa de la cabina.',
-    interiorMatch: 'Bitono Claro · Molduras Turquesa EV2',
   },
   {
     id: 'negro',
-    code: 'CLR-02',
-    name: 'Negro Obsidiana',
-    finishType: 'Sólido Profundo',
-    swatchHex: '#181A1E',
-    accentHex: '#2D81FF',
+    name: 'Negro',
+    swatchHex: '#1A1C21',
     imageSrc: './colors/ev2-negro.webp',
-    tagline: 'Presencia urbana sobria y sofisticada que resalta las llantas diamantadas 165/65 R14 y la firma lumínica frontal.',
-    interiorMatch: 'Bitono Claro · Molduras Turquesa EV2',
   },
   {
     id: 'blanco',
-    code: 'CLR-03',
-    name: 'Blanco Glaciar',
-    finishType: 'Puro Satinado',
+    name: 'Blanco',
     swatchHex: '#F4F5F7',
-    accentHex: '#009C96',
     imageSrc: './colors/ev2-blanco.webp',
-    tagline: 'Estética minimalista y atemporal de alta visibilidad que potencia las líneas aerodinámicas del hatchback 5 puertas.',
-    interiorMatch: 'Bitono Claro · Molduras Turquesa EV2',
   },
 ];
 
@@ -325,106 +276,88 @@ export const CABIN_GALLERY: CabinGalleryItem[] = [
   {
     id: 'cabina-panoramica',
     code: '01',
-    tag: 'HABITÁCULO',
-    title: 'Cabina Bitono Turquesa',
-    caption:
-      'Diseño limpio y luminoso con tablero envolvente, detalles en turquesa eléctrico, butacas bitono y ergonomía pensada para el día a día.',
+    tag: 'Interior',
+    title: 'Vista general de la cabina',
     src: './gallery/detail_00.webp',
-    accentHex: '#00A8A3',
-    specRef: 'Equipamiento interior oficial',
+    accentHex: '#00827d',
+    specRef: 'Pantalla 9" · EPS · Doble Airbag',
   },
   {
     id: 'pantalla-central',
     code: '02',
-    tag: 'MULTIMEDIA 9"',
-    title: 'Pantalla de Control Central 9"',
-    caption:
-      'Interfaz táctil de 9 pulgadas de alta legibilidad con reproducción multimedia, radio, conectividad móvil y cámara de reversa.',
+    tag: 'Pantalla 9"',
+    title: 'Pantalla de control central de 9 pulgadas',
     src: './gallery/detail_03.webp',
-    accentHex: '#2D81FF',
-    specRef: 'Pantalla central 9" · 2 USB · 2 Parlantes',
+    accentHex: '#1d4ed8',
+    specRef: '2 puertos USB · 2 parlantes',
   },
   {
     id: 'cluster-digital',
     code: '03',
-    tag: 'TELEMETRÍA',
-    title: 'Instrumental 100% Digital',
-    caption:
-      'Lectura inmediata de velocidad, autonomía disponible hasta 200 km CLTC, estado de batería de 15,86 kWh e indicador READY.',
+    tag: 'Tablero',
+    title: 'Tablero de instrumentos',
     src: './gallery/detail_02.webp',
-    accentHex: '#00A8A3',
-    specRef: 'Monitoreo energía + TPMS',
+    accentHex: '#00827d',
+    specRef: 'Autonomía 200 km (CLTC)',
   },
   {
     id: 'selector-rotativo',
     code: '04',
-    tag: 'TRANSMISIÓN',
-    title: 'Selector Rotativo Automático',
-    caption:
-      'Manejo sin embrague ni saltos de marcha: seleccioná Drive, Eco o Reversa con un giro suave y aprovechá el torque instantáneo de 85 N.m.',
+    tag: 'Consola',
+    title: 'Consola central',
     src: './gallery/detail_04.webp',
-    accentHex: '#D97706',
-    specRef: 'Motor síncrono 30 kW / 40 hp',
+    accentHex: '#b45309',
+    specRef: 'Motor 30 kW / 40 hp · 85 N.m',
   },
   {
     id: 'volante-eps',
     code: '05',
-    tag: 'DIRECCIÓN EPS',
-    title: 'Volante Deportivo + EPS',
-    caption:
-      'Dirección asistida eléctrica liviana en ciudad y precisa en velocidad, con airbag principal del conductor y columna plegable.',
+    tag: 'Dirección',
+    title: 'Volante con dirección asistida eléctrica (EPS)',
     src: './gallery/detail_01.webp',
-    accentHex: '#2D81FF',
-    specRef: 'EPS · Airbag conductor · Columna plegable',
+    accentHex: '#1d4ed8',
+    specRef: 'Airbag conductor · Columna plegable',
   },
   {
     id: 'comandos-puertas',
     code: '06',
-    tag: 'CONFORT',
-    title: 'Mandos Eléctricos 5 Puertas',
-    caption:
-      'Comandos de vidrios eléctricos y bloqueo integrados al alcance de la mano, complementados con seguro para niños en puertas traseras.',
+    tag: 'Puertas',
+    title: 'Comandos en puerta',
     src: './gallery/detail_05.webp',
-    accentHex: '#00A8A3',
-    specRef: 'Seguro infantil trasero · 5 puertas',
+    accentHex: '#00827d',
+    specRef: 'Seguro para niños en puerta trasera',
   },
   {
     id: 'sensores-traseros',
     code: '07',
-    tag: 'ASISTENCIA',
-    title: 'Cámara y Sensor de Reversa',
-    caption:
-      'Estacioná sin esfuerzo en espacios reducidos gracias a los sensores ultrasónicos traseros integrados y la asistencia visual en pantalla.',
+    tag: 'Reversa',
+    title: 'Cámara y sensor de reversa',
     src: './gallery/detail_06.webp',
-    accentHex: '#2D81FF',
-    specRef: 'Cámara + sensor de reversa · Luz LED alta',
+    accentHex: '#1d4ed8',
+    specRef: 'Cámara y sensor de reversa',
   },
 ];
 
 export const SPEC_CATEGORIES: SpecCategoryMeta[] = [
   {
     id: 'principales',
-    code: 'CAT-01',
+    code: '01',
     title: 'Características Principales',
-    subtitle: 'Dimensiones, chasis, peso y suspensión',
   },
   {
     id: 'motor',
-    code: 'CAT-02',
-    title: 'Motor y Batería',
-    subtitle: 'Tren motriz eléctrico, carga CCS2 y autonomía',
+    code: '02',
+    title: 'Motor',
   },
   {
     id: 'seguridad',
-    code: 'CAT-03',
+    code: '03',
     title: 'Seguridad',
-    subtitle: 'Protección pasiva, frenado y alertas',
   },
   {
     id: 'equipamiento',
-    code: 'CAT-04',
+    code: '04',
     title: 'Equipamiento',
-    subtitle: 'Confort, asistencias y conectividad',
   },
 ];
 
@@ -433,27 +366,27 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
   {
     id: 'dim',
     category: 'principales',
-    label: 'Dimensiones (largo × ancho × alto)',
-    value: '3500 × 1646 × 1456 mm',
+    label: 'Dimensiones -largo × ancho × alto- (mm)',
+    value: '3500 × 1646 × 1456',
     highlight: true,
   },
   {
     id: 'wheelbase',
     category: 'principales',
-    label: 'Distancia entre ejes',
-    value: '2340 mm',
+    label: 'Distancia entre ejes (mm)',
+    value: '2340',
   },
   {
     id: 'weight',
     category: 'principales',
-    label: 'Peso en vacío',
-    value: '890 kg',
+    label: 'Peso en vacío (kg)',
+    value: '890',
   },
   {
     id: 'topspeed',
     category: 'principales',
-    label: 'Velocidad máxima',
-    value: '100 km/h',
+    label: 'Velocidad máxima (km/h)',
+    value: '100',
     highlight: true,
   },
   {
@@ -486,15 +419,15 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
   {
     id: 'power',
     category: 'motor',
-    label: 'Potencia máxima',
+    label: 'Potencia máxima (kW)',
     value: '30 kW / 40 hp',
     highlight: true,
   },
   {
     id: 'torque',
     category: 'motor',
-    label: 'Torque máximo',
-    value: '85 N.m',
+    label: 'Torque máximo (N.m)',
+    value: '85',
     highlight: true,
   },
   {
@@ -514,14 +447,14 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'battery-thermal',
     category: 'motor',
     label: 'Optimización temperatura batería',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'charge-acdc',
     category: 'motor',
     label: 'Carga AC + DC',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -545,21 +478,21 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'isofix',
     category: 'seguridad',
     label: 'Anclaje ISOFIX',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'child-lock',
     category: 'seguridad',
     label: 'Seguro para niños en puerta trasera',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'crash-cutoff',
     category: 'seguridad',
     label: 'Apagado automático en colisión',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -567,7 +500,7 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'airbag-driver',
     category: 'seguridad',
     label: 'Airbag principal del conductor',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -575,7 +508,7 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'airbag-pass',
     category: 'seguridad',
     label: 'Airbag de pasajeros',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -583,21 +516,21 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'tpms',
     category: 'seguridad',
     label: 'Monitoreo de la presión de neumáticos',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'brakes',
     category: 'seguridad',
     label: 'Freno de disco delantero, de tambor trasero',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'abs-ebd',
     category: 'seguridad',
     label: 'ABS + EBD',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -605,7 +538,7 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'vsp',
     category: 'seguridad',
     label: 'Alerta sonora para peatones (VSP)',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
 
@@ -614,21 +547,21 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'headlights',
     category: 'equipamiento',
     label: 'Faros halógenos delanteros',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'led-brake',
     category: 'equipamiento',
     label: 'Luz de freno alta LED',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'eps',
     category: 'equipamiento',
     label: 'Dirección asistida eléctrica (EPS)',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -636,7 +569,7 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'hsa',
     category: 'equipamiento',
     label: 'Sistema de asistencia en pendientes (HSA)',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -644,14 +577,14 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'collapsible-col',
     category: 'equipamiento',
     label: 'Columna de dirección plegable',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
   {
     id: 'rear-cam',
     category: 'equipamiento',
     label: 'Cámara y sensor de reversa',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -659,7 +592,7 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'screen-9',
     category: 'equipamiento',
     label: 'Pantalla de control central de 9 pulgadas',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
     highlight: true,
   },
@@ -679,7 +612,7 @@ export const OFFICIAL_SPECS: OfficialSpecItem[] = [
     id: 'puncture-kit',
     category: 'equipamiento',
     label: 'Kit anti pinchazos',
-    value: 'Incluido de serie',
+    value: 'Incluido',
     included: true,
   },
 ];

@@ -15,6 +15,7 @@ import { InteractiveShowroom } from './components/InteractiveShowroom';
 import { CabinGallery } from './components/CabinGallery';
 import { OfficialSpecSheet } from './components/OfficialSpecSheet';
 import { ClosingBand } from './components/ClosingBand';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -148,6 +149,8 @@ export const App: React.FC = () => {
         onPrint={handlePrint}
         onNavigate={handleNavigate}
       />
+
+      <FloatingWhatsApp href={whatsappHref} />
     </div>
   );
 };
